@@ -1,90 +1,134 @@
-import { Briefcase, Users, Puzzle, GraduationCap, ArrowRight, ChevronRight } from 'lucide-react';
+import {
+  Code2,
+  Puzzle,
+  Layers3,
+  GraduationCap,
+  ArrowRight,
+  ChevronRight,
+} from "lucide-react";
 
 const items = [
   {
-    icon: Briefcase,
-    title: 'Full Stack Expertise',
-    desc: 'End-to-end development from frontend to backend.',
+    icon: Code2,
+    title: "Frontend Development",
+    desc: "Building responsive and interactive interfaces with React.",
     active: true,
   },
   {
-    icon: Users,
-    title: 'Agile & Leadership',
-    desc: 'Leading teams and delivering results in agile environments.',
+    icon: Puzzle,
+    title: "Problem Solving",
+    desc: "Breaking complex requirements into practical solutions.",
   },
   {
-    icon: Puzzle,
-    title: 'Problem Solver',
-    desc: 'Solving complex problems with simple and effective solutions.',
+    icon: Layers3,
+    title: "Clean Architecture",
+    desc: "Reusable components and maintainable code structure.",
   },
   {
     icon: GraduationCap,
-    title: 'Lifelong Learner',
-    desc: 'Always exploring new technologies and best practices.',
+    title: "Continuous Learning",
+    desc: "Exploring modern tools, patterns, and full-stack development.",
   },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="max-w-[1200px] mx-auto px-6 py-24">
-      <div className="grid lg:grid-cols-2 gap-14 items-start">
+    <section id="about" className="section about">
+      <div className="container about__grid">
         <div className="about-left">
-          <p className="text-xs tracking-wider text-purple-400 font-medium mb-3">ABOUT ME</p>
-          <h2 className="text-3xl md:text-4xl font-bold leading-tight mb-6">
-            I turn ideas into <span className="gradient-text">powerful</span>
+          <p className="eyebrow eyebrow--accent">ABOUT ME</p>
+
+          <h2 className="section__title">
+            I turn ideas into <span className="gradient-text">modern</span>
             <br />
-            digital realities.
+            web experiences.
           </h2>
-          <p className="text-gray-400 leading-relaxed mb-4">
-            With over three decades of experience in full-stack development,
-            system architecture, and team leadership, I've had the privilege of
-            working with startups, enterprises, and global brands to build
-            products that make a difference.
-          </p>
-          <p className="text-gray-400 leading-relaxed mb-8">
-            I believe in clean code, thoughtful design, continuous learning,
-            and technology that solves real problems.
+
+          <p className="about__p">
+            My journey into web development started with curiosity about how
+            websites actually work. What began with JavaScript and frontend
+            fundamentals gradually turned into building real interfaces with
+            React, routing, APIs, and modern development tools.
           </p>
 
-          <div className="flex items-center gap-6">
-            <p className="font-signature text-3xl text-purple-300 italic" style={{ fontFamily: 'cursive' }}>
-              Ravsaheb Vagre
+          <p className="about__p">
+            Along the way, I’ve focused on understanding not just how to write
+            code, but how different pieces of a web application work together.
+            Today, I’m focused on building responsive, interactive, and
+            maintainable web experiences while continuing to grow toward
+            full-stack development.
+          </p>
+
+          <p className="about__p">
+            I approach every project as an opportunity to solve a real problem,
+            improve my engineering skills, and build something I can stand
+            behind.
+          </p>
+
+          <div className="about__philosophy">
+            <p className="eyebrow eyebrow--accent">MY APPROACH</p>
+
+            <p className="about__p">
+              I believe good development starts with understanding the problem
+              before writing the code. I focus on building simple, maintainable
+              solutions with clean structure, thoughtful UI, and predictable
+              behavior.
             </p>
-            <button className="flex items-center gap-2 border border-white/15 text-sm font-medium px-5 py-2.5 rounded-full hover:bg-white/5 transition">
+
+            <p className="about__p">
+              Rather than chasing trends, I prefer understanding why something
+              works, choosing the right approach, and continuously improving the
+              implementation.
+            </p>
+          </div>
+
+          <div className="about__signature-row">
+            <div>
+              <p className="signature">
+                “I don’t just want to make things work — I want to understand
+                why they work.”
+              </p>
+
+              <p className="signature-author">— Ravsaheb Ashok Vagre</p>
+
+              {/* Add your handwritten signature image here later */}
+            </div>
+
+            <button className="btn btn--outline btn--sm">
               Know More About Me <ArrowRight size={15} />
             </button>
           </div>
         </div>
 
-        <div className="about-right flex flex-col gap-3">
+        <div className="about-right">
           {items.map((it) => (
             <div
               key={it.title}
-              className={`flex items-center justify-between gap-4 rounded-xl px-5 py-4 border transition ${
-                it.active
-                  ? 'bg-purple-500/10 border-purple-500/40'
-                  : 'bg-[#0d0d18] border-white/10 hover:border-white/20'
+              className={`feature-row ${
+                it.active ? "feature-row--active" : ""
               }`}
             >
-              <div className="flex items-center gap-4">
+              <div className="feature-row__left">
                 <div
-                  className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-                    it.active ? 'gradient-bg' : 'bg-white/5'
+                  className={`feature-row__icon ${
+                    it.active ? "feature-row__icon--gradient" : ""
                   }`}
                 >
                   <it.icon size={18} />
                 </div>
+
                 <div>
-                  <p className="font-medium text-[15px]">{it.title}</p>
-                  <p className="text-sm text-gray-400">{it.desc}</p>
+                  <p className="feature-row__title">{it.title}</p>
+                  <p className="feature-row__desc">{it.desc}</p>
                 </div>
               </div>
+
               {it.active ? (
-                <div className="w-8 h-8 rounded-full gradient-bg flex items-center justify-center shrink-0">
+                <div className="feature-row__badge feature-row__badge--gradient">
                   <ChevronRight size={16} />
                 </div>
               ) : (
-                <span className="w-4 h-4 rounded-full border border-white/20 shrink-0" />
+                <span className="feature-row__dot" />
               )}
             </div>
           ))}

@@ -1,44 +1,120 @@
-import { Moon, ArrowRight } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Moon, ArrowRight, Menu, X } from 'lucide-react';
+import { useState } from 'react';
 
-const links = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Blog', 'Testimonials', 'Contact'];
+// In-page sections that only exist on the Home page.
+const homeSections = [
+  { label: 'About', hash: '#about' },
+  { label: 'Skills', hash: '#skills' },
+  { label: 'Projects', hash: '#projects' },
+];
 
 export default function Navbar() {
-  return (
-    <header className="sticky top-0 z-50 bg-[#0a0a12]/90 backdrop-blur border-b border-white/5">
-      <div className="max-w-[1200px] mx-auto px-6 h-20 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center font-bold text-lg">
-            RV
-          </div>
-          <div>
-            <p className="font-semibold leading-tight text-[15px]">Ravsaheb Vagre</p>
-            <p className="text-xs text-gray-400 leading-tight">Full Stack Developer &amp; Tech Consultant</p>
-          </div>
-        </div>
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
 
-        <nav className="hidden lg:flex items-center gap-7 text-sm text-gray-300">
-          {links.map((l, i) => (
-            <a
-              key={l}
-              href={`#${l.toLowerCase()}`}
-              className={`relative pb-1 hover:text-white transition-colors ${
-                i === 0 ? 'text-white' : ''
-              }`}
+  const goToSection = (hash) => {
+    setOpen(false);
+
+    if (location.pathname === '/') {
+      const el = document.querySelector(hash);
+
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      navigate(`/${hash}`);
+    }
+  };
+
+  const goToContact = () => {
+    setOpen(false);
+
+    if (location.pathname === '/') {
+      document.querySelector('#contact')?.scrollIntoView({
+        behavior: 'smooth',
+      });
+    } else {
+      navigate('/#contact');
+    }
+  };
+
+  return (
+    <header className="navbar">
+      <div className="container navbar__inner">
+        <Link
+          to="/"
+          className="brand"
+          onClick={() => setOpen(false)}
+        >
+          <div className="brand__logo">RV</div>
+
+          <div>
+            <p className="brand__name">
+              Ravsaheb Ashok Vagre
+            </p>
+
+            <p className="brand__role">
+              Frontend Developer
+            </p>
+          </div>
+        </Link>
+
+        <nav className={`nav ${open ? 'nav--open' : ''}`}>
+          <Link
+            to="/"
+            className={`nav__link ${
+              location.pathname === '/' ? 'is-active' : ''
+            }`}
+            onClick={() => setOpen(false)}
+          >
+            Home
+
+            {location.pathname === '/' && (
+              <span className="nav__underline" />
+            )}
+          </Link>
+
+          {homeSections.map((section) => (
+            <button
+              key={section.hash}
+              className="nav__link nav__link--btn"
+              onClick={() => goToSection(section.hash)}
             >
-              {l}
-              {i === 0 && (
-                <span className="absolute left-0 -bottom-[2px] w-full h-[2px] gradient-bg rounded-full" />
-              )}
-            </a>
+              {section.label}
+            </button>
           ))}
+
+          <button
+            className="nav__link nav__link--btn"
+            onClick={goToContact}
+          >
+            Contact
+          </button>
         </nav>
 
-        <div className="flex items-center gap-3">
-          <button className="hidden sm:flex items-center gap-2 gradient-bg text-white text-sm font-medium px-5 py-2.5 rounded-full hover:opacity-90 transition-opacity">
+        <div className="navbar__actions">
+          <button
+            className="btn btn--gradient btn--sm hide-mobile"
+            onClick={goToContact}
+          >
             Let's Connect <ArrowRight size={15} />
           </button>
-          <button className="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-gray-300 hover:text-white">
+
+          <button
+            className="icon-btn"
+            aria-label="Toggle theme"
+          >
             <Moon size={16} />
+          </button>
+
+          <button
+            className="menu-btn"
+            aria-label="Open menu"
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
